@@ -7,6 +7,8 @@ graph TD
   module_examples_basic_usage_index_ts --> module_dist_graphHydraDb_d_ts
   module_paradox_config_ts["paradox.config.ts"]
   package__ankhorage_graph_hydradb -.-> module_paradox_config_ts
+  module_src_constants_infra_ts["src/constants/infra.ts"]
+  package__ankhorage_graph_hydradb -.-> module_src_constants_infra_ts
   module_src_features_graphPersistence_adapters_hydraHttp_ts["src/features/graphPersistence/adapters/hydraHttp.ts"]
   package__ankhorage_graph_hydradb -.-> module_src_features_graphPersistence_adapters_hydraHttp_ts
   module_src_features_graphPersistence_adapters_hydraHttp_ts --> module_src_types_config_ts
@@ -14,6 +16,12 @@ graph TD
   package__ankhorage_graph_hydradb -.-> module_src_features_graphPersistence_composition_createHydraDbGraphPersistence_ts
   module_src_features_graphPersistence_composition_createHydraDbGraphPersistence_ts --> module_src_features_graphPersistence_adapters_hydraHttp_ts
   module_src_features_graphPersistence_composition_createHydraDbGraphPersistence_ts --> module_src_types_config_ts
+  module_src_features_hydraDbInfrastructure_application_createHydraDbWorkload_ts["src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts"]
+  package__ankhorage_graph_hydradb -.-> module_src_features_hydraDbInfrastructure_application_createHydraDbWorkload_ts
+  module_src_features_hydraDbInfrastructure_composition_createHydraDbInfraAdapter_ts["src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"]
+  package__ankhorage_graph_hydradb -.-> module_src_features_hydraDbInfrastructure_composition_createHydraDbInfraAdapter_ts
+  module_src_features_hydraDbInfrastructure_composition_createHydraDbInfraAdapter_ts --> module_src_constants_infra_ts
+  module_src_features_hydraDbInfrastructure_composition_createHydraDbInfraAdapter_ts --> module_src_features_hydraDbInfrastructure_application_createHydraDbWorkload_ts
   module_src_graphHydraDb_test_ts["src/graphHydraDb.test.ts"]
   package__ankhorage_graph_hydradb -.-> module_src_graphHydraDb_test_ts
   module_src_graphHydraDb_test_ts --> module_src_graphHydraDb_ts

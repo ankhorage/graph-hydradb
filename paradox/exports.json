@@ -10,7 +10,7 @@
     "modulePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
     "sourceLocation": {
       "filePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -31,6 +31,35 @@
           }
         ],
         "returnType": "GraphPersistencePort",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createHydraDbInfraAdapter",
+    "title": null,
+    "description": "Create the runtime-neutral persistent HydraDB infrastructure service adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/graphHydraDb.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => InfraServiceAdapter",
+        "parameters": [],
+        "returnType": "InfraServiceAdapter",
         "returnDescription": null
       }
     ],
@@ -107,6 +136,28 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "hydraDbInfraAdapterDescriptor",
+    "title": null,
+    "description": "Describe the HydraDB service adapter registered by this package.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/constants/infra.ts",
+    "sourceLocation": {
+      "filePath": "src/constants/infra.ts",
+      "line": 4,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/graphHydraDb.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   }
 ]

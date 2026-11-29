@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.2.0",
+      "value": "v0.3.0",
       "color": "cb3837"
     },
     {
@@ -144,6 +144,14 @@
       ]
     },
     {
+      "path": "src/constants/infra.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "hydraDbInfraAdapterDescriptor"
+      ]
+    },
+    {
       "path": "src/features/graphPersistence/adapters/hydraHttp.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -165,6 +173,25 @@
       ]
     },
     {
+      "path": "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createHydraDbWorkload"
+      ]
+    },
+    {
+      "path": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/infra.ts",
+        "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts"
+      ],
+      "exports": [
+        "createHydraDbInfraAdapter"
+      ]
+    },
+    {
       "path": "src/graphHydraDb.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -178,7 +205,9 @@
       "dependencies": [],
       "exports": [
         "createHydraDbGraphPersistence",
-        "HydraDbGraphPersistenceConfiguration"
+        "createHydraDbInfraAdapter",
+        "HydraDbGraphPersistenceConfiguration",
+        "hydraDbInfraAdapterDescriptor"
       ]
     },
     {
@@ -202,7 +231,7 @@
       "modulePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
       "sourceLocation": {
         "filePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -223,6 +252,35 @@
             }
           ],
           "returnType": "GraphPersistencePort",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createHydraDbInfraAdapter",
+      "title": null,
+      "description": "Create the runtime-neutral persistent HydraDB infrastructure service adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/graphHydraDb.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => InfraServiceAdapter",
+          "parameters": [],
+          "returnType": "InfraServiceAdapter",
           "returnDescription": null
         }
       ],
@@ -300,6 +358,28 @@
         }
       ],
       "structuredRows": []
+    },
+    {
+      "name": "hydraDbInfraAdapterDescriptor",
+      "title": null,
+      "description": "Describe the HydraDB service adapter registered by this package.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/constants/infra.ts",
+      "sourceLocation": {
+        "filePath": "src/constants/infra.ts",
+        "line": 4,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/graphHydraDb.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
     }
   ],
   "components": [],
@@ -344,7 +424,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
-        "line": 17,
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "storeSnapshotAsync",
+      "description": "Store one complete immutable graph revision through HydraDB's statement-atomic MERGE.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadSnapshotAsync",
+      "description": "Restore one complete immutable graph revision without reconstructing individual graph elements.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSnapshotDocument",
+      "description": "Extract the JSON snapshot document from one verified HydraDB result row.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
+        "line": 100,
         "column": 1
       }
     },
@@ -355,7 +468,183 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
-        "line": 50,
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHydraDbWorkload",
+      "description": "Project an explicit HydraDB selection into one persistent local-object-store workload.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHydraDbInfraAdapter",
+      "description": "Create the runtime-neutral persistent HydraDB infrastructure service adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateHydraDb",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHydraDbDesiredWorkloads",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "planHydraDb",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileHydraDb",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "getHydraDbStatus",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "destroyHydraDb",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHydraDbOwner",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasPreviousOwner",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "isConfirmed",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSnapshotFetchMock",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/graphHydraDb.test.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "installFetchMock",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/graphHydraDb.test.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "runSnapshotOperationsAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/graphHydraDb.test.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertSnapshotResults",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/graphHydraDb.test.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRequestBodies",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/graphHydraDb.test.ts",
+        "line": 117,
         "column": 1
       }
     }
@@ -368,6 +657,14 @@
       "symbolName": "createHydraDbGraphPersistence",
       "description": "Create a server-side HydraDB adapter for the canonical Graph persistence boundary.",
       "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createHydraDbInfraAdapter",
+      "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+      "symbolName": "createHydraDbInfraAdapter",
+      "description": "Create the runtime-neutral persistent HydraDB infrastructure service adapter.",
+      "isReadme": false
     }
   ],
   "graphs": {
@@ -379,7 +676,17 @@
       },
       {
         "fromPath": "src/graphHydraDb.ts",
+        "toPath": "src/constants/infra.ts",
+        "sourcePath": "src/graphHydraDb.ts"
+      },
+      {
+        "fromPath": "src/graphHydraDb.ts",
         "toPath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
+        "sourcePath": "src/graphHydraDb.ts"
+      },
+      {
+        "fromPath": "src/graphHydraDb.ts",
+        "toPath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
         "sourcePath": "src/graphHydraDb.ts"
       },
       {
@@ -406,6 +713,16 @@
         "fromPath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
         "toPath": "src/features/graphPersistence/adapters/hydraHttp.ts",
         "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromPath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "toPath": "src/constants/infra.ts",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts",
+        "toPath": "src/features/hydraDbInfrastructure/application/createHydraDbWorkload.ts",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
       }
     ],
     "calls": [
@@ -440,6 +757,60 @@
         "sourcePath": "src/graphHydraDb.test.ts"
       },
       {
+        "fromSymbol": "src/graphHydraDb.test.ts",
+        "toSymbol": "createSnapshotFetchMock",
+        "callExpression": "createSnapshotFetchMock",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
+        "fromSymbol": "src/graphHydraDb.test.ts",
+        "toSymbol": "installFetchMock",
+        "callExpression": "installFetchMock",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
+        "fromSymbol": "src/graphHydraDb.test.ts",
+        "toSymbol": "runSnapshotOperationsAsync",
+        "callExpression": "runSnapshotOperationsAsync",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
+        "fromSymbol": "src/graphHydraDb.test.ts",
+        "toSymbol": "assertSnapshotResults",
+        "callExpression": "assertSnapshotResults",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
+        "fromSymbol": "createSnapshotFetchMock",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
+        "fromSymbol": "runSnapshotOperationsAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "session\n    .executeAsync",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
+        "fromSymbol": "src/graphHydraDb.test.ts",
+        "toSymbol": "executeAsync",
+        "callExpression": "session\n        .executeAsync",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
+        "fromSymbol": "assertSnapshotResults",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
+        "fromSymbol": "assertSnapshotResults",
+        "toSymbol": "readRequestBodies",
+        "callExpression": "readRequestBodies",
+        "sourcePath": "src/graphHydraDb.test.ts"
+      },
+      {
         "fromSymbol": "examples/basic-usage/index.ts",
         "toSymbol": "createHydraDbGraphPersistence",
         "callExpression": "createHydraDbGraphPersistence",
@@ -464,9 +835,51 @@
         "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
       },
       {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "storeSnapshotAsync",
+        "callExpression": "storeSnapshotAsync",
+        "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "loadSnapshotAsync",
+        "callExpression": "loadSnapshotAsync",
+        "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
         "fromSymbol": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts",
         "toSymbol": "readNodeAsync",
         "callExpression": "readNodeAsync",
+        "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromSymbol": "storeSnapshotAsync",
+        "toSymbol": "executeHydraQueryAsync",
+        "callExpression": "executeHydraQueryAsync",
+        "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromSymbol": "storeSnapshotAsync",
+        "toSymbol": "readSnapshotDocument",
+        "callExpression": "readSnapshotDocument",
+        "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromSymbol": "loadSnapshotAsync",
+        "toSymbol": "executeHydraQueryAsync",
+        "callExpression": "executeHydraQueryAsync",
+        "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromSymbol": "loadSnapshotAsync",
+        "toSymbol": "readSnapshotDocument",
+        "callExpression": "readSnapshotDocument",
+        "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromSymbol": "loadSnapshotAsync",
+        "toSymbol": "assertGraphPersistenceOperation",
+        "callExpression": "assertGraphPersistenceOperation",
         "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
       },
       {
@@ -480,6 +893,108 @@
         "toSymbol": "assertGraphStorageData",
         "callExpression": "assertGraphStorageData",
         "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planAsync",
+        "toSymbol": "planHydraDb",
+        "callExpression": "planHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "desiredWorkloadsAsync",
+        "toSymbol": "createHydraDbDesiredWorkloads",
+        "callExpression": "createHydraDbDesiredWorkloads",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileHydraDb",
+        "callExpression": "reconcileHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "getHydraDbStatus",
+        "callExpression": "getHydraDbStatus",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "destroyHydraDb",
+        "callExpression": "destroyHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "createHydraDbDesiredWorkloads",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "createHydraDbDesiredWorkloads",
+        "toSymbol": "createHydraDbWorkload",
+        "callExpression": "createHydraDbWorkload",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planHydraDb",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planHydraDb",
+        "toSymbol": "createHydraDbOwner",
+        "callExpression": "createHydraDbOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planHydraDb",
+        "toSymbol": "hasPreviousOwner",
+        "callExpression": "hasPreviousOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "reconcileHydraDb",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "reconcileHydraDb",
+        "toSymbol": "createHydraDbOwner",
+        "callExpression": "createHydraDbOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "getHydraDbStatus",
+        "toSymbol": "validateHydraDb",
+        "callExpression": "validateHydraDb",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "getHydraDbStatus",
+        "toSymbol": "createHydraDbOwner",
+        "callExpression": "createHydraDbOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "getHydraDbStatus",
+        "toSymbol": "hasPreviousOwner",
+        "callExpression": "hasPreviousOwner",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "destroyHydraDb",
+        "toSymbol": "isConfirmed",
+        "callExpression": "isConfirmed",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
       }
     ],
     "typeReferences": [
@@ -492,6 +1007,11 @@
         "fromSymbol": "createHydraDbGraphPersistence",
         "toType": "HydraDbGraphPersistenceConfiguration",
         "sourcePath": "src/features/graphPersistence/composition/createHydraDbGraphPersistence.ts"
+      },
+      {
+        "fromSymbol": "createHydraDbInfraAdapter",
+        "toType": "InfraServiceAdapter",
+        "sourcePath": "src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts"
       }
     ],
     "componentComposition": []
