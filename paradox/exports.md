@@ -14,19 +14,6 @@ Create a server-side HydraDB adapter for the canonical Graph persistence boundar
   - configuration: `HydraDbGraphPersistenceConfiguration`
   - returns: `GraphPersistencePort`
 
-## createHydraDbInfraAdapter
-
-Kind: `function`
-Module: `src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts`
-Source: `src/features/hydraDbInfrastructure/composition/createHydraDbInfraAdapter.ts:11:1`
-
-Create the runtime-neutral persistent HydraDB infrastructure service adapter.
-
-### Signatures
-
-- `() => InfraServiceAdapter`
-  - returns: `InfraServiceAdapter`
-
 ## HydraDB graph persistence configuration
 
 Symbol: `HydraDbGraphPersistenceConfiguration`
@@ -48,11 +35,3 @@ Configuration for the server-side HydraDB HTTP persistence adapter.
 | namespace | property | `string` | yes |  |
 | timeoutMilliseconds | property | `number` | no |  |
 | token | property | `string` | yes |  |
-
-## hydraDbInfraAdapterDescriptor
-
-Kind: `value`
-Module: `src/constants/infra.ts`
-Source: `src/constants/infra.ts:4:14`
-
-Describe the HydraDB service adapter registered by this package.
